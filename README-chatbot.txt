@@ -1,4 +1,4 @@
-THREAD & CO. — FRIEND TEST DEPLOYMENT
+Worn Well. — FRIEND TEST DEPLOYMENT
 
 This is a fictional clothing shop with a scripted helper. It has no AI or API key. Checkout and payments are demo only.
 

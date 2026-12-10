@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thread &amp; Co. — Everyday clothing</title>
+  <title>Worn Well</title>
   <style>
     :root { --ink:#26352d; --muted:#718077; --paper:#fbfaf6; --green:#345b45; --lime:#d8ed8b; --line:#e8e9e1; --coral:#e8886c; }
     * { box-sizing:border-box; }
@@ -261,7 +261,7 @@
   </style>
 </head> 
 <body>
-  <div class="topline">Worn Well · FREE SHIPPING OVER $75</div>
+  <div class="topline">Worn Well · FREE SHIPPING OVER $750</div>
   <header>
     <a class="brand" href="#top">Worn<span> Well</span>.</a>
     <label class="search"><b>⌕</b><input id="search" type="search" placeholder="Search the good stuff..." aria-label="Search products"></label>
@@ -297,28 +297,19 @@
     <aside class="drawer" aria-label="Shopping cart">
       <div class="drawer-head"><h2>Your bag <span id="drawerCount"></span></h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
       <div class="cart-items" id="cartItems"></div>
-      <div class="cart-bottom"><div class="total"><span>Total</span><span id="total">$0.00</span></div><button class="checkout" id="checkout" disabled>Continue to checkout</button></div>
+      <div class="cart-bottom"><div class="total"><span>Total</span><span id="total">0 TL</span></div><button class="checkout" id="checkout" disabled>Continue to checkout</button></div>
     </aside>
   </div>
   <div class="toast" id="toast"></div>
-  <section class="chat-panel" id="chatPanel" aria-label="Thread & Co shop helper">
-    <div class="chat-head"><div><strong>Thread & Co. Shop Helper</strong><small>Product and store help</small></div><button class="chat-close" id="closeChat" aria-label="Close chat">×</button></div>
+  <section class="chat-panel" id="chatPanel" aria-label="Worn Well AI Assistant">
+    <div class="chat-head"><div><strong>Worn Well AI Assistant</strong><small>Product and store help</small></div><button class="chat-close" id="closeChat" aria-label="Close chat">×</button></div>
     <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble bot">Hi! I can help you find clothes, compare prices, check available sizes, or explain how the demo cart works. What do you need?</div></div>
     <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="1000" autocomplete="off" placeholder="Ask about the collection…" aria-label="Message the stylist"><button id="chatSend" type="submit">Send</button></form>
   </section>
   <button class="chat-launcher" id="openChat">Need a hand?</button>
 
   <script>
-    const products = [
-      { id: 1, name: "Shirt", category: "Tops", price: 48, emoji: "👚", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85", color: "#e8ddd0", tag: "Bestseller", desc: "Relaxed fit in breathable linen.", sizes: ["XS", "S", "M", "L", "XL"] },
-      { id: 2, name: "Sweater", category: "Tops", price: 64, emoji: "🧶", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85", color: "#e8dff0", tag: "Softest ever", desc: "A cozy layer for cool mornings.", sizes: ["XS", "S", "M", "L", "XL"] },
-      { id: 3, name: "Straight Jeans", category: "Bottoms", price: 72, emoji: "👖", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85", color: "#dce7f2", tag: "Customer favorite", desc: "Easy straight leg, all-day comfort.", sizes: ["24", "26", "28", "30", "32"] },
-      { id: 4, name: "Dress", category: "Dresses", price: 78, emoji: "👗", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85", color: "#f4dce0", tag: "New", desc: "An easy dress for any kind of day.", sizes: ["XS", "S", "M", "L", "XL"] },
-      { id: 5, name: " Sneaker", category: "Shoes", price: 58, emoji: "👟", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", color: "#f0e5ca", tag: "Easy favorite", desc: "A simple pair that goes with everything.", sizes: ["6", "7", "8", "9", "10"] },
-      { id: 6, name: "Tank", category: "Tops", price: 28, emoji: "👕", image: "https://images.unsplash.com/photo-1564257577-6f49c1e3b8b6?auto=format&fit=crop&w=900&q=85", color: "#f1d9dc", tag: "Under $30", desc: "A comfy base layer in soft cotton.", sizes: ["XS", "S", "M", "L", "XL"] },
-      { id: 7, name: " Cap", category: "Accessories", price: 32, emoji: "🧢", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85", color: "#dcebd7", tag: "Small batch", desc: "A classic cap for sunny afternoons.", sizes: ["One size"] },
-      { id: 8, name: " bags and accessories", category: "Accessories", price: 54, emoji: "👜", image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85", color: "#f6e5c5", tag: "Just right", desc: "Room for the essentials, hands free.", sizes: ["One size"] },
-    ];
+   let products = [];
 
     let activeCategory = "All items";
     let cart = {};
@@ -328,7 +319,7 @@
     const overlay = document.getElementById("overlay");
     let toastTimer;
 
-    function money(value) { return "$" + value.toFixed(2); }
+    function money(value) { return value.toLocaleString("tr-TR") + " TL"; }
 
     function showToast(text) {
       const toast = document.getElementById("toast");
@@ -508,9 +499,9 @@
         chatInput.focus();
       }
     });
-    renderFilters();
-    renderProducts();
-    renderCart();
+    fetch("/api/products")
+  .then(r => r.json())
+  .then(data => { products = data; renderFilters(); renderProducts(); renderCart(); });
   </script>
 </body>
 </html>

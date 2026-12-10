@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: thread-and-co-shop
+    name: Worn Well
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
