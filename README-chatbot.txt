@@ -1,6 +1,6 @@
 Worn Well. — FRIEND TEST DEPLOYMENT
 
-This is a fictional clothing shop with a scripted helper. It has AI and API key. Checkout and payments are demo only.
+This is a fictional clothing shop with a AI assistant. It has an API key. Checkout and payments are demo only.
 
 LOCAL TEST
 1. Open this folder in VS Code.
