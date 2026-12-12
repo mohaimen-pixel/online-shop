@@ -80,7 +80,7 @@ def get_product(product_id):
         if p["id"] == pid:
             return {"id": p["id"], "name": p["name"], "category": p["category"],
                     "price_tl": p["price"], "description": p["desc"],
-                    "stock_per_size": p["stock"],
+                    
                     "sizes_in_stock": [s for s, n in p["stock"].items() if n > 0]}
     return "No product with that id."
 
@@ -113,7 +113,7 @@ TOOL_SPECS = [
                        "required": ["topic"]}}},
 ]
 
-SYSTEM_PROMPT = """You are the AI shopping assistant of Worn Well, an online clothing store in Türkiye.
+SYSTEM_PROMPT = """You are the AI shopping assistant of Worn Well, an online clothing store.
 You answer questions about store policies (shipping, payment, returns, refunds, exchanges, sizes, contact)
 and about products (price, sizes, stock, description).
 Rules:
